@@ -11,7 +11,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="FlowDay">
   <meta name="theme-color" id="themeColorMeta" content="#F4F4F2">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111113'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='28'%3EF%3C/text%3E%3C/svg%3E">
+
+  <!-- Favicon & Apple Touch Icon (upload file ikon glass sejajar index.html dengan nama icon.png) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon.png">
+  <link rel="shortcut icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+  <link rel="apple-touch-icon-precomposed" href="./icon.png">
 
   <!-- Dual Typography: Momo Trust Display (Headline / Big Figures) + Plus Jakarta Sans (UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +37,9 @@
       --btn-text: #FFFFFF;
       --danger: #DC2626;
       --danger-soft: rgba(220, 38, 38, 0.1);
+      --warn-bg: #FFFBEB;
+      --warn-line: #FDE68A;
+      --warn-text: #92400E;
       --ok-soft: rgba(17, 17, 19, 0.08);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       --radius-lg: 20px;
@@ -53,6 +62,9 @@
       --btn-text: #111113;
       --danger: #F87171;
       --danger-soft: rgba(248, 113, 113, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-line: rgba(245, 158, 11, 0.28);
+      --warn-text: #FCD34D;
       --ok-soft: rgba(255, 255, 255, 0.09);
       --shadow: none;
     }
@@ -83,6 +95,139 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* ============================================================
+       LIQUID / FROSTED GLASS ICON SYSTEM (untuk ./icon.png)
+       ============================================================ */
+    .glass-icon-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 26%;
+      overflow: hidden;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.30) 52%,
+        rgba(255, 255, 255, 0.56) 100%
+      );
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 10px 26px rgba(17, 17, 19, 0.10),
+        0 2px 6px rgba(17, 17, 19, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(17, 17, 19, 0.06);
+    }
+
+    .glass-icon-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        120% 75% at 22% 0%,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0) 60%
+      );
+      pointer-events: none;
+    }
+
+    html.dark .glass-icon-wrap {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.19) 0%,
+        rgba(255, 255, 255, 0.05) 55%,
+        rgba(255, 255, 255, 0.13) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.38);
+    }
+
+    html.dark .glass-icon-wrap::before {
+      background: radial-gradient(
+        120% 75% at 22% 0%,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0) 60%
+      );
+    }
+
+    .glass-icon-wrap.sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+    }
+
+    .glass-icon-wrap.lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+    }
+
+    .glass-icon-wrap.splash-tone {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 255, 255, 0.06) 55%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    .glass-icon-wrap.splash-tone::before {
+      background: radial-gradient(
+        120% 75% at 22% 0%,
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(255, 255, 255, 0) 60%
+      );
+    }
+
+    .glass-icon-img {
+      position: relative;
+      z-index: 1;
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(17, 17, 19, 0.15));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .glass-icon-wrap.sm .glass-icon-img {
+      width: 82%;
+      height: 82%;
+      filter: drop-shadow(0 2px 4px rgba(17, 17, 19, 0.14));
+    }
+
+    .glass-icon-fallback {
+      display: none;
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      color: var(--text);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .glass-icon-wrap.sm .glass-icon-fallback { font-size: 14px; }
+    .glass-icon-wrap.lg .glass-icon-fallback { font-size: 32px; }
+    .glass-icon-wrap.splash-tone .glass-icon-fallback { color: #FFFFFF; }
+
+    .glass-icon-wrap.is-fallback .glass-icon-img {
+      display: none;
+    }
+
+    .glass-icon-wrap.is-fallback .glass-icon-fallback {
+      display: block;
+    }
+
     /* App Shell */
     .app-shell {
       position: relative;
@@ -93,6 +238,22 @@
       flex-direction: column;
       background: var(--bg);
       overflow: hidden;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Saat terkunci di balik portal PIN, isi di belakang otomatis buram & tidak bisa diklik */
+    body.app-locked .app-shell {
+      filter: blur(16px);
+      transform: scale(0.985);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    body.app-locked.setup-bypass .app-shell {
+      filter: none;
+      transform: none;
+      pointer-events: auto;
+      user-select: auto;
     }
 
     /* Splash Screen (mencegah blank putih di iPhone) */
@@ -100,13 +261,13 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #111113;
+      background: radial-gradient(circle at 50% 42%, #232329 0%, #111113 70%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
@@ -118,7 +279,7 @@
 
     .splash-wordmark {
       font-family: var(--font-display);
-      font-size: 32px;
+      font-size: 30px;
       letter-spacing: -0.02em;
     }
 
@@ -177,6 +338,12 @@
       padding: 3px 8px;
       border-radius: 99px;
       white-space: nowrap;
+    }
+
+    .status-pill.live {
+      color: var(--btn-text);
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
     }
 
     .topbar-actions {
@@ -390,6 +557,41 @@
       font-weight: 500;
     }
 
+    .input-with-eye {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-eye .text-input {
+      padding-right: 42px;
+    }
+
+    .field-eye-btn {
+      position: absolute;
+      right: 6px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .field-eye-btn:active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .field-eye-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
     .date-trigger {
       height: 44px;
       padding: 0 11px;
@@ -431,10 +633,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 7px;
-    }
-
-    .wallet-grid.second-row-fill .wallet-btn.wide {
-      grid-column: span 1;
     }
 
     .wallet-btn {
@@ -600,6 +798,25 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+    }
+
+    /* Banner saat masuk Setup dari Layar Kunci */
+    .locked-banner {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-text);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .locked-banner.show {
+      display: flex;
     }
 
     .select-input {
@@ -780,10 +997,6 @@
       text-align: right;
     }
 
-    .tx-amount.masuk {
-      text-decoration: none;
-    }
-
     .tx-del {
       width: 28px;
       height: 28px;
@@ -822,6 +1035,17 @@
       line-height: 1.45;
     }
 
+    .conn-status {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .conn-status.ok { color: #15803D; }
+    .conn-status.err { color: var(--danger); }
+    html.dark .conn-status.ok { color: #4ADE80; }
+
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -839,6 +1063,10 @@
       font-weight: 700;
       cursor: pointer;
       padding: 0 12px;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
     }
 
     .btn-primary-sm {
@@ -1012,17 +1240,31 @@
       font-size: 20px;
     }
 
-    /* PIN Lock Overlay */
+    /* ============================================================
+       PIN LOCK GATE (Frosted Glass Portal + Tombol Jelas)
+       ============================================================ */
     #pinGate {
       position: fixed;
       inset: 0;
       z-index: 900;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(217, 179, 108, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 80% 82%, rgba(22, 163, 74, 0.11) 0%, transparent 46%),
+        rgba(244, 244, 242, 0.78);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
+    }
+
+    html.dark #pinGate {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(217, 179, 108, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 80% 82%, rgba(22, 163, 74, 0.10) 0%, transparent 46%),
+        rgba(14, 14, 16, 0.84);
     }
 
     #pinGate.open {
@@ -1031,15 +1273,40 @@
 
     .pin-box {
       width: 100%;
-      max-width: 340px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 24px 20px;
+      max-width: 348px;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 20px 44px rgba(17, 17, 19, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 26px 22px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       text-align: center;
+    }
+
+    html.dark .pin-box {
+      background: rgba(24, 24, 27, 0.76);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .pin-icon-stage {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .pin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .pin-input {
@@ -1047,7 +1314,7 @@
       height: 52px;
       border-radius: 14px;
       border: 1.5px solid var(--line);
-      background: var(--surface-2);
+      background: rgba(236, 236, 232, 0.75);
       color: var(--text);
       font-family: var(--font-display);
       font-size: 24px;
@@ -1056,8 +1323,13 @@
       outline: none;
     }
 
+    html.dark .pin-input {
+      background: rgba(36, 36, 41, 0.78);
+    }
+
     .pin-input:focus {
       border-color: var(--text);
+      background: var(--surface);
     }
 
     .pin-error {
@@ -1065,6 +1337,32 @@
       color: var(--danger);
       min-height: 16px;
       font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .pin-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .pin-secondary-row .btn-secondary {
+      height: 38px;
+      font-size: 12px;
+      padding: 0 8px;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .pin-box.shake {
+      animation: pinShake 0.34s ease;
     }
 
     /* Toast */
@@ -1106,28 +1404,42 @@
 
   <!-- Splash Screen -->
   <div id="splashScreen" aria-hidden="true">
+    <div class="glass-icon-wrap lg splash-tone">
+      <img src="./icon.png" alt="FlowDay" class="glass-icon-img" onerror="this.parentElement.classList.add('is-fallback')">
+      <span class="glass-icon-fallback">F</span>
+    </div>
     <div class="splash-wordmark">FlowDay</div>
     <div class="splash-bar"></div>
   </div>
 
   <!-- PIN Lock Gate -->
-  <div id="pinGate" aria-modal="true" role="dialog">
-    <div class="pin-box">
-      <div class="display" style="font-size: 28px;">FlowDay</div>
-      <p style="font-size: 13px; color: var(--muted);">Masukkan PIN untuk membuka catatan keuanganmu.</p>
-      <input
-        id="pinGateInput"
-        class="pin-input"
-        type="password"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        autocomplete="off"
-        placeholder="••••••"
-        enterkeyhint="go"
-      >
-      <div id="pinGateError" class="pin-error"></div>
-      <button id="pinGateBtn" class="submit-btn" type="button">Masuk</button>
-      <button id="pinGateResetBtn" class="btn-secondary" type="button" style="height:38px;font-size:12px;">Buka Pengaturan / Demo</button>
+  <div id="pinGate" aria-modal="true" role="dialog" aria-labelledby="pinGateTitle">
+    <div id="pinBox" class="pin-box">
+      <div class="pin-icon-stage">
+        <div class="glass-icon-wrap lg">
+          <img src="./icon.png" alt="FlowDay" class="glass-icon-img" onerror="this.parentElement.classList.add('is-fallback')">
+          <span class="glass-icon-fallback">F</span>
+        </div>
+      </div>
+      <div id="pinGateTitle" class="display" style="font-size: 26px;">FlowDay</div>
+      <p style="font-size: 13px; color: var(--muted); line-height: 1.4;">Masukkan PIN untuk membuka catatan keuangan Live kamu.</p>
+      <form id="pinGateForm" class="pin-form" autocomplete="off" novalidate>
+        <input
+          id="pinGateInput"
+          class="pin-input"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="•••••••"
+          enterkeyhint="go"
+        >
+        <div id="pinGateError" class="pin-error"></div>
+        <button id="pinGateBtn" class="submit-btn" type="submit">Masuk</button>
+      </form>
+      <div class="pin-secondary-row">
+        <button id="pinGateDemoBtn" class="btn-secondary" type="button">Mode Demo</button>
+        <button id="pinGateSetupBtn" class="btn-secondary" type="button">Setup Koneksi</button>
+      </div>
     </div>
   </div>
 
@@ -1136,6 +1448,10 @@
     <!-- Top Bar -->
     <header class="topbar">
       <div class="brand-group">
+        <div class="glass-icon-wrap sm" aria-hidden="true">
+          <img src="./icon.png" alt="" class="glass-icon-img" onerror="this.parentElement.classList.add('is-fallback')">
+          <span class="glass-icon-fallback">F</span>
+        </div>
         <span class="brand-name">FlowDay</span>
         <span id="statusBadge" class="status-pill">Demo</span>
       </div>
@@ -1181,7 +1497,6 @@
                   class="amount-input"
                   type="text"
                   inputmode="numeric"
-                  pattern="[0-9]*"
                   placeholder="0"
                   enterkeyhint="done"
                 >
@@ -1273,7 +1588,7 @@
           </div>
           <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:-6px;">
             <span id="sumPct" class="tabular">0,0% terpakai</span>
-            <span id="sumBudget" class="tabular">dari Rp3.100.000</span>
+            <span id="sumBudget" class="tabular">dari Rp3.500.000</span>
           </div>
           <div class="metric-grid">
             <div class="metric-tile">
@@ -1324,6 +1639,12 @@
           <span id="runtimeModeLabel" class="status-pill">GitHub / Web</span>
         </div>
 
+        <!-- Banner hanya muncul saat masuk Setup dari layar kunci -->
+        <div id="lockedSetupBanner" class="locked-banner">
+          <span>App masih terkunci. Tab <b>Catat</b> &amp; <b>Flow</b> tetap tertutup sampai kamu <b>Tes Koneksi</b> dengan PIN yang benar, atau matikan Mode Live untuk masuk Mode Demo.</span>
+          <button id="backToLockBtn" class="btn-secondary" type="button" style="height:36px;font-size:12px;">Kembali ke Layar Kunci</button>
+        </div>
+
         <!-- Koneksi Backend -->
         <div class="card">
           <div class="card-title">Koneksi Apps Script</div>
@@ -1341,28 +1662,43 @@
 
           <div id="urlFieldWrap" class="form-group">
             <label for="apiUrlInput">URL Web App (/exec)</label>
-            <input
-              id="apiUrlInput"
-              class="text-input"
-              type="password"
-              placeholder="/exec"
-              autocomplete="off"
-              spellcheck="false"
-            >
+            <div class="input-with-eye">
+              <input
+                id="apiUrlInput"
+                class="text-input"
+                type="password"
+                placeholder="https://script.google.com/macros/s/.../exec"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button id="toggleUrlVisBtn" class="field-eye-btn" type="button" aria-label="Lihat atau sembunyikan URL" title="Lihat/sembunyikan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
             <div class="form-hint">Hanya tersimpan lokal di perangkat ini (<code>localStorage</code>). Jangan taruh URL ini di dalam file GitHub publik.</div>
           </div>
 
           <div class="form-group">
             <label for="apiPinInput">PIN Akses</label>
-            <input
-              id="apiPinInput"
-              class="text-input"
-              type="password"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              placeholder="Masukkan PIN sesuai Script Properties"
-              autocomplete="off"
-            >
+            <div class="input-with-eye">
+              <input
+                id="apiPinInput"
+                class="text-input"
+                type="password"
+                inputmode="numeric"
+                placeholder="Masukkan PIN sesuai Script Properties"
+                autocomplete="off"
+              >
+              <button id="togglePinVisBtn" class="field-eye-btn" type="button" aria-label="Lihat atau sembunyikan PIN" title="Lihat/sembunyikan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="switch-row">
@@ -1381,12 +1717,12 @@
             <button id="testConnBtn" class="btn-secondary" type="button">Tes Koneksi</button>
           </div>
 
-          <div id="connStatusText" class="form-hint" style="font-weight:600;"></div>
+          <div id="connStatusText" class="conn-status"></div>
         </div>
 
         <!-- Tampilan & Privasi -->
         <div class="card">
-          <div class="card-title">Privasi & Data</div>
+          <div class="card-title">Privasi &amp; Data</div>
 
           <div class="switch-row">
             <div>
@@ -1418,12 +1754,13 @@
 
         <!-- Tips Home Screen -->
         <div class="card">
-          <div class="card-title">Simpan ke Home Screen iPhone</div>
+          <div class="card-title">Pasang Ikon Glass &amp; Home Screen iPhone</div>
           <div class="form-hint">
-            1. Buka link GitHub Pages di <b>Safari</b>.<br>
-            2. Tekan ikon <b>Share</b> (kotak dengan panah ke atas).<br>
-            3. Pilih <b>Add to Home Screen</b> lalu tekan <b>Add</b>.<br>
-            4. Setelah itu tempel URL <code>/exec</code> dan PIN di atas satu kali saja.
+            1. Upload gambar ikon glass ke repo GitHub sejajar <code>index.html</code> dengan nama <b><code>icon.png</code></b>.<br>
+            2. Buka link GitHub Pages di <b>Safari</b>.<br>
+            3. Tekan ikon <b>Share</b> &rarr; <b>Add to Home Screen</b> &rarr; <b>Add</b>.<br>
+            4. Setelah itu tempel URL <code>/exec</code> dan PIN di atas satu kali saja.<br>
+            <span style="opacity:0.8;">Catatan: jika sebelumnya sudah terpasang di Home Screen, hapus shortcut lama lalu tambah ulang agar ikon baru terbaca iOS.</span>
           </div>
         </div>
       </section>
@@ -1461,7 +1798,7 @@
   <div id="metaModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
-        <div class="modal-title">Tanggal & Catatan</div>
+        <div class="modal-title">Tanggal &amp; Catatan</div>
         <button id="closeMetaBtn" class="icon-btn" type="button" aria-label="Tutup">✕</button>
       </div>
       <div class="form-group">
@@ -1488,12 +1825,13 @@
       // ============================================================
       const STORAGE_KEY = 'flowday_v1_settings';
       const DEMO_TX_KEY = 'flowday_v1_demo_tx';
+      const LOCK_KEY = 'flowday_v1_locked';
 
       const DEFAULT_CONFIG = {
         namaApp: 'FlowDay',
         mataUang: 'IDR',
-        budgetBulanan: 3100000,
-        cutoffDay: 27,
+        budgetBulanan: 3500000,
+        cutoffDay: 28,
         siklusAktif: '',
         wallets: [
           { nama: 'Jago', warna: '#7C3AED' },
@@ -1553,7 +1891,7 @@
         let y = parts[0] || new Date().getFullYear();
         let m = parts[1] || (new Date().getMonth() + 1);
         const d = parts[2] || new Date().getDate();
-        if (d >= (cutoffDay || 27)) {
+        if (d >= (cutoffDay || 28)) {
           m += 1;
           if (m > 12) { m = 1; y += 1; }
         }
@@ -1572,7 +1910,9 @@
       let settings = Object.assign({}, defaultSettings, loadJson(STORAGE_KEY, {}));
       if (IS_GAS_HOSTED) settings.liveMode = true;
 
-      let sessionPin = settings.rememberPin ? (settings.pin || '') : '';
+      // Status kunci persisten: refresh halaman tidak akan membypass Kunci App
+      let isLocked = Boolean(settings.liveMode && safeGet(LOCK_KEY) === '1');
+      let sessionPin = (!isLocked && settings.rememberPin) ? (settings.pin || '') : '';
       let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       config.siklusAktif = computeCycle(todayISO(), config.cutoffDay);
 
@@ -1600,6 +1940,41 @@
         const copy = Object.assign({}, settings);
         if (!copy.rememberPin) copy.pin = '';
         safeSet(STORAGE_KEY, JSON.stringify(copy));
+      }
+
+      function setLockedState(locked, setupBypass = false) {
+        isLocked = Boolean(locked);
+        if (isLocked) {
+          safeSet(LOCK_KEY, '1');
+          document.body.classList.add('app-locked');
+          document.body.classList.toggle('setup-bypass', Boolean(setupBypass));
+        } else {
+          safeRemove(LOCK_KEY);
+          document.body.classList.remove('app-locked', 'setup-bypass');
+        }
+        syncLockUI();
+      }
+
+      function syncLockUI() {
+        const banner = document.getElementById('lockedSetupBanner');
+        if (banner) banner.classList.toggle('show', Boolean(isLocked));
+
+        // Saat terkunci, matikan tombol "lihat" URL/PIN agar tidak bisa diintip lewat Setup Koneksi
+        const urlInput = document.getElementById('apiUrlInput');
+        const pinInput = document.getElementById('apiPinInput');
+        const toggleUrl = document.getElementById('toggleUrlVisBtn');
+        const togglePin = document.getElementById('togglePinVisBtn');
+        if (isLocked) {
+          urlInput.type = 'password';
+          pinInput.type = 'password';
+          urlInput.placeholder = settings.apiUrl ? 'URL tersimpan (kosongkan jika tidak ganti)' : 'https://script.google.com/macros/s/.../exec';
+          toggleUrl.disabled = true;
+          togglePin.disabled = true;
+        } else {
+          urlInput.placeholder = 'https://script.google.com/macros/s/.../exec';
+          toggleUrl.disabled = false;
+          togglePin.disabled = false;
+        }
       }
 
       // ============================================================
@@ -1639,20 +2014,33 @@
         return found ? found.warna : '#6B7280';
       }
 
+      function setConnStatus(text, tone = '') {
+        const el = document.getElementById('connStatusText');
+        el.textContent = text || '';
+        el.className = 'conn-status' + (tone ? ' ' + tone : '');
+      }
+
+      function isPinAuthError(msg) {
+        const s = String(msg || '');
+        if (/belum diatur|script properties/i.test(s)) return false;
+        return /pin.*(salah|tidak sesuai|kosong|wajib|invalid|diharuskan)|unauthorized/i.test(s);
+      }
+
       let toastTimer = null;
       function toast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
       }
 
       // ============================================================
       // 4. API BRIDGE (Otomatis GitHub fetch() ATAU Apps Script run)
       // ============================================================
-      async function apiRequest(action, extra = {}) {
-        const pin = sessionPin || settings.pin || '';
+      async function apiRequest(action, extra = {}, overrides = {}) {
+        const pin = overrides.pin !== undefined ? String(overrides.pin) : String(sessionPin || '');
+        const targetUrl = String(overrides.apiUrl !== undefined ? overrides.apiUrl : (settings.apiUrl || '')).trim();
         const body = Object.assign({ action, pin }, extra);
 
         // Mode 1: Jika HTML ditempel langsung di dalam Apps Script (HtmlService)
@@ -1666,16 +2054,36 @@
         }
 
         // Mode 2: GitHub Pages -> fetch() POST text/plain (bebas CORS preflight!)
-        if (!settings.apiUrl || !/^https:\/\/script\.google\.com\//i.test(settings.apiUrl.trim())) {
-          throw new Error('URL Web App Apps Script belum valid.');
+        if (!targetUrl) {
+          throw new Error('URL Web App Apps Script belum diisi.');
+        }
+        if (/\/dev(\?|$)/i.test(targetUrl)) {
+          throw new Error('URL memakai /dev. Gunakan URL Deployment yang berakhiran /exec.');
+        }
+        if (!/^https:\/\/script\.google\.com\//i.test(targetUrl)) {
+          throw new Error('URL Web App Apps Script harus diawali https://script.google.com/');
         }
 
-        const resp = await fetch(settings.apiUrl.trim(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(body),
-          redirect: 'follow'
-        });
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+
+        let resp;
+        try {
+          resp = await fetch(targetUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(body),
+            redirect: 'follow',
+            signal: ctrl ? ctrl.signal : undefined
+          });
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('Koneksi timeout (20 detik). Cek sinyal internet atau coba lagi.');
+          }
+          throw new Error('Gagal terhubung ke server. Cek internet & izin deployment Apps Script.');
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
 
         const text = await resp.text();
         try {
@@ -1760,13 +2168,15 @@
 
         const eye = document.getElementById('eyeIcon');
         if (settings.privacy) {
-          eye.innerHTML = '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.86 21.86 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+          eye.innerHTML = '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.86 21.86 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.86 21.86 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
         } else {
           eye.innerHTML = '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle>';
         }
 
         const badge = document.getElementById('statusBadge');
-        badge.textContent = settings.liveMode ? 'Live' : 'Demo';
+        badge.textContent = settings.liveMode ? (isLocked ? 'Terkunci' : 'Live') : 'Demo';
+        badge.classList.toggle('live', Boolean(settings.liveMode && !isLocked));
+
         document.getElementById('runtimeModeLabel').textContent = IS_GAS_HOSTED ? 'Apps Script' : 'GitHub / Web';
         document.getElementById('urlFieldWrap').style.display = IS_GAS_HOSTED ? 'none' : 'flex';
 
@@ -1851,6 +2261,10 @@
 
       function updateMiniRemaining() {
         const el = document.getElementById('miniRemaining');
+        if (isLocked) {
+          el.textContent = 'Sisa Rp ••••••';
+          return;
+        }
         const sisa = state.flowData && state.flowData.summary
           ? state.flowData.summary.sisaBudget
           : config.budgetBulanan;
@@ -1941,7 +2355,7 @@
                   </div>
                 </div>
                 <div class="tx-right">
-                  <div class="tx-amount ${isIn ? 'masuk' : ''}">${prefix}${formatRp(t.jumlah)}</div>
+                  <div class="tx-amount">${prefix}${formatRp(t.jumlah)}</div>
                   <button type="button" class="tx-del" data-del="${esc(t.id)}" aria-label="Hapus transaksi" title="Hapus">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="3 6 5 6 21 6"></polyline>
@@ -1970,21 +2384,22 @@
           renderFlow(buildDemoSummary(cycle));
           return;
         }
-        if (!IS_GAS_HOSTED && !settings.apiUrl) {
-          if (!silent) toast('Isi URL Web App di menu Setup terlebih dahulu.');
+        if (isLocked || !sessionPin) {
+          openPinGate();
           return;
         }
-        if (!(sessionPin || settings.pin)) {
-          openPinGate();
+        if (!IS_GAS_HOSTED && !settings.apiUrl) {
+          if (!silent) toast('Isi URL Web App di menu Setup terlebih dahulu.');
           return;
         }
         try {
           const res = await apiRequest('bootstrap', { bulanSiklus: cycle });
           if (!res.ok) {
-            if (res.locked || /pin/i.test(res.error || '')) {
+            if (res.locked || isPinAuthError(res.error)) {
               openPinGate(res.error || 'PIN tidak sesuai.');
-            } else if (!silent) {
-              toast(res.error || 'Gagal memuat data.');
+            } else {
+              if (!silent) toast(res.error || 'Gagal memuat data.');
+              setConnStatus('Gagal: ' + (res.error || 'Respons ditolak'), 'err');
             }
             return;
           }
@@ -1995,16 +2410,21 @@
             updateCycleSelect();
           }
           renderFlow(res);
-          document.getElementById('connStatusText').textContent = `Terhubung • Siklus ${res.bulanSiklus}`;
+          setConnStatus(`Terhubung • Siklus ${res.bulanSiklus}`, 'ok');
         } catch (err) {
           if (!silent) toast(err.message || 'Gagal menghubungi server.');
-          document.getElementById('connStatusText').textContent = err.message || 'Gagal terhubung.';
+          setConnStatus(err.message || 'Gagal terhubung.', 'err');
         }
       }
 
       async function handleSaveTransaction(e) {
         e.preventDefault();
         if (state.isSubmitting) return;
+
+        if (settings.liveMode && (isLocked || !sessionPin)) {
+          openPinGate();
+          return;
+        }
 
         const jumlah = Number(String(state.amountRaw || '').replace(/[^\d]/g, ''));
         const kegiatan = document.getElementById('kegiatanInput').value.trim();
@@ -2052,19 +2472,14 @@
             renderFlow(buildDemoSummary(state.selectedCycle));
             toast('Tersimpan (Demo lokal)');
           } else {
-            if (!(sessionPin || settings.pin)) {
-              openPinGate();
-              return;
-            }
             const res = await apiRequest('add', { payload });
             if (!res.ok) {
-              if (res.locked || /pin/i.test(res.error || '')) openPinGate(res.error);
+              if (res.locked || isPinAuthError(res.error)) openPinGate(res.error);
               else toast(res.error || 'Gagal menyimpan.');
               return;
             }
             resetFormFields();
-            toast('Tersimpan');
-            // Segarkan ringkasan di latar belakang
+            toast('Tersimpan ke Sheets');
             loadFlow(state.selectedCycle, true);
           }
         } catch (err) {
@@ -2077,6 +2492,10 @@
       }
 
       async function deleteTx(id) {
+        if (settings.liveMode && (isLocked || !sessionPin)) {
+          openPinGate();
+          return;
+        }
         if (!id || !confirm('Hapus transaksi ini?')) return;
         try {
           if (!settings.liveMode) {
@@ -2088,7 +2507,8 @@
           }
           const res = await apiRequest('delete', { payload: { id } });
           if (!res.ok) {
-            toast(res.error || 'Gagal menghapus.');
+            if (res.locked || isPinAuthError(res.error)) openPinGate(res.error);
+            else toast(res.error || 'Gagal menghapus.');
             return;
           }
           toast('Dihapus');
@@ -2139,10 +2559,31 @@
         updateMetaDisplay();
       }
 
+      function clearLiveMemory() {
+        sessionPin = '';
+        state.flowData = null;
+        document.getElementById('txList').innerHTML = '';
+        document.getElementById('catBreakdown').innerHTML = '';
+        document.getElementById('walletBreakdown').innerHTML = '';
+        document.getElementById('sumKeluar').textContent = 'Rp ••••••';
+        document.getElementById('sumSisa').textContent = 'Rp ••••••';
+        document.getElementById('sumMasuk').textContent = 'Rp ••••••';
+        document.getElementById('sumNet').textContent = 'Rp ••••••';
+        document.getElementById('sumCount').textContent = '-';
+        document.getElementById('sumPct').textContent = '- %';
+        document.getElementById('budgetProgress').style.width = '0%';
+        updateMiniRemaining();
+      }
+
       // ============================================================
       // 8. NAVIGASI, PIN GATE & EVENT LISTENERS
       // ============================================================
-      function switchTab(tab) {
+      function switchTab(tab, opts = {}) {
+        // Jika app masih terkunci (Mode Live), tab Catat & Flow selalu dijaga portal PIN
+        if (settings.liveMode && isLocked && tab !== 'Setup' && !opts.allowLocked) {
+          openPinGate();
+          return;
+        }
         state.activeTab = tab;
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -2150,54 +2591,131 @@
         if (tab === 'Flow') loadFlow(state.selectedCycle, false);
       }
 
+      function shakePinBox() {
+        const box = document.getElementById('pinBox');
+        box.classList.remove('shake');
+        void box.offsetWidth;
+        box.classList.add('shake');
+      }
+
       function openPinGate(errText = '') {
+        document.getElementById('metaModal').classList.remove('open');
+        sessionPin = '';
+        clearLiveMemory();
+        setLockedState(true, false);
         document.getElementById('pinGateError').textContent = errText || '';
         document.getElementById('pinGateInput').value = '';
         document.getElementById('pinGate').classList.add('open');
+        applyThemeAndPrivacy();
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
       }
 
-      function closePinGate() {
+      function hidePinGateOverlay() {
         document.getElementById('pinGate').classList.remove('open');
         document.getElementById('pinGateError').textContent = '';
       }
 
-      async function verifyPinGate() {
-        const pinVal = document.getElementById('pinGateInput').value.trim();
+      function unlockApp(pinVal, serverConfig = null) {
+        sessionPin = pinVal;
+        if (settings.rememberPin) {
+          settings.pin = pinVal;
+          document.getElementById('apiPinInput').value = pinVal;
+        } else {
+          settings.pin = '';
+        }
+        settings.liveMode = true;
+        document.getElementById('liveModeToggle').checked = true;
+        saveSettings();
+
+        if (serverConfig) {
+          config = serverConfig;
+          state.selectedCycle = config.siklusAktif || computeCycle(todayISO(), config.cutoffDay);
+          renderWallets();
+          renderCategories();
+          updateCycleSelect();
+        }
+
+        setLockedState(false, false);
+        hidePinGateOverlay();
+        applyThemeAndPrivacy();
+        switchTab('Catat');
+        loadFlow(state.selectedCycle, true);
+      }
+
+      async function verifyPinGate(e) {
+        if (e) e.preventDefault();
+        const input = document.getElementById('pinGateInput');
+        const errEl = document.getElementById('pinGateError');
+        const btn = document.getElementById('pinGateBtn');
+        const pinVal = input.value.trim();
+
         if (!pinVal) {
-          document.getElementById('pinGateError').textContent = 'Masukkan PIN.';
+          errEl.textContent = 'Masukkan PIN terlebih dahulu.';
+          shakePinBox();
+          input.focus();
           return;
         }
-        const btn = document.getElementById('pinGateBtn');
+
+        if (!IS_GAS_HOSTED && !settings.apiUrl) {
+          errEl.textContent = 'URL Web App belum tersimpan. Ketuk Setup Koneksi.';
+          shakePinBox();
+          return;
+        }
+
         btn.disabled = true;
         btn.textContent = 'Memeriksa...';
+        errEl.textContent = '';
+
         try {
-          sessionPin = pinVal;
-          const res = await apiRequest('ping');
-          if (!res.ok) {
+          const res = await apiRequest('ping', {}, { pin: pinVal });
+          if (!res || !res.ok) {
             sessionPin = '';
-            document.getElementById('pinGateError').textContent = res.error || 'PIN salah.';
+            errEl.textContent = (res && res.error) ? res.error : 'PIN salah. Cek lagi.';
+            input.value = '';
+            shakePinBox();
+            input.focus();
             return;
           }
-          if (settings.rememberPin) {
-            settings.pin = pinVal;
-            saveSettings();
-            document.getElementById('apiPinInput').value = pinVal;
-          }
-          if (res.config) {
-            config = res.config;
-            state.selectedCycle = config.siklusAktif;
-            renderWallets();
-            renderCategories();
-            updateCycleSelect();
-          }
-          closePinGate();
-          loadFlow(state.selectedCycle, true);
+          unlockApp(pinVal, res.config || null);
+          toast('App terbuka');
         } catch (err) {
-          document.getElementById('pinGateError').textContent = err.message || 'Gagal terhubung.';
+          sessionPin = '';
+          errEl.textContent = err.message || 'Gagal terhubung ke server.';
+          shakePinBox();
         } finally {
           btn.disabled = false;
           btn.textContent = 'Masuk';
         }
+      }
+
+      function enterDemoFromLock() {
+        sessionPin = '';
+        settings.liveMode = false;
+        saveSettings();
+        document.getElementById('liveModeToggle').checked = false;
+        // Jangan tampilkan PIN tersimpan saat masuk Mode Demo dari layar kunci
+        document.getElementById('apiPinInput').value = '';
+        setLockedState(false, false);
+        hidePinGateOverlay();
+        applyThemeAndPrivacy();
+        switchTab('Catat');
+        renderFlow(buildDemoSummary(state.selectedCycle));
+        setConnStatus('Sedang di Mode Demo. Data Google Sheets tetap aman.', '');
+        toast('Mode Demo aktif');
+      }
+
+      function openSetupFromLock() {
+        hidePinGateOverlay();
+        setLockedState(true, true);
+        // Jangan ekspos URL/PIN tersimpan di input saat belum membuka kunci
+        document.getElementById('apiUrlInput').value = '';
+        document.getElementById('apiPinInput').value = '';
+        document.getElementById('liveModeToggle').checked = Boolean(settings.liveMode);
+        setConnStatus('Terkunci • Masukkan PIN & Tes Koneksi untuk membuka, atau matikan Mode Live untuk Demo.', '');
+        switchTab('Setup');
+        applyThemeAndPrivacy();
       }
 
       function bindEvents() {
@@ -2264,6 +2782,18 @@
           applyThemeAndPrivacy();
         });
 
+        // Eye toggles di Setup (hanya aktif saat app tidak terkunci)
+        document.getElementById('toggleUrlVisBtn').addEventListener('click', () => {
+          if (isLocked) return;
+          const el = document.getElementById('apiUrlInput');
+          el.type = el.type === 'password' ? 'text' : 'password';
+        });
+        document.getElementById('togglePinVisBtn').addEventListener('click', () => {
+          if (isLocked) return;
+          const el = document.getElementById('apiPinInput');
+          el.type = el.type === 'password' ? 'text' : 'password';
+        });
+
         // Meta Modal (Tanggal & Catatan)
         const metaModal = document.getElementById('metaModal');
         document.getElementById('metaBtn').addEventListener('click', () => {
@@ -2294,48 +2824,84 @@
         document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
 
         // Setup Controls
+        document.getElementById('backToLockBtn').addEventListener('click', () => {
+          openPinGate();
+        });
+
         document.getElementById('saveConfigBtn').addEventListener('click', () => {
-          settings.liveMode = IS_GAS_HOSTED ? true : document.getElementById('liveModeToggle').checked;
-          if (!IS_GAS_HOSTED) settings.apiUrl = document.getElementById('apiUrlInput').value.trim();
+          const wantLive = IS_GAS_HOSTED ? true : document.getElementById('liveModeToggle').checked;
+          const urlTyped = IS_GAS_HOSTED ? '' : document.getElementById('apiUrlInput').value.trim();
+          const pinTyped = document.getElementById('apiPinInput').value.trim();
           settings.rememberPin = document.getElementById('rememberPinToggle').checked;
-          const pinVal = document.getElementById('apiPinInput').value.trim();
-          sessionPin = pinVal;
-          settings.pin = settings.rememberPin ? pinVal : '';
+
+          // Jika user mematikan Mode Live -> langsung keluar ke Demo dengan aman
+          if (!wantLive) {
+            if (urlTyped) settings.apiUrl = urlTyped;
+            settings.liveMode = false;
+            sessionPin = '';
+            if (isLocked) {
+              document.getElementById('apiPinInput').value = '';
+              setLockedState(false, false);
+            }
+            saveSettings();
+            applyThemeAndPrivacy();
+            renderFlow(buildDemoSummary(state.selectedCycle));
+            setConnStatus('Mode Demo aktif. Pengaturan tersimpan.', '');
+            toast('Mode Demo disimpan');
+            return;
+          }
+
+          // Jika sedang terkunci, jangan timpa URL tersimpan kalau kolom URL dibiarkan kosong
+          if (isLocked) {
+            if (urlTyped) settings.apiUrl = urlTyped;
+            settings.liveMode = true;
+            saveSettings();
+            toast('Ketuk Tes Koneksi dengan PIN untuk membuka Live.');
+            setConnStatus('Masih terkunci — masukkan PIN lalu tekan Tes Koneksi.', 'err');
+            return;
+          }
+
+          if (!IS_GAS_HOSTED) settings.apiUrl = urlTyped;
+          settings.liveMode = true;
+          sessionPin = pinTyped;
+          settings.pin = settings.rememberPin ? pinTyped : '';
           saveSettings();
           applyThemeAndPrivacy();
           toast('Pengaturan disimpan');
-          if (settings.liveMode) loadFlow(state.selectedCycle, false);
-          else renderFlow(buildDemoSummary(state.selectedCycle));
+          loadFlow(state.selectedCycle, false);
         });
 
         document.getElementById('testConnBtn').addEventListener('click', async () => {
-          if (!IS_GAS_HOSTED) settings.apiUrl = document.getElementById('apiUrlInput').value.trim();
-          sessionPin = document.getElementById('apiPinInput').value.trim() || sessionPin;
-          const statusEl = document.getElementById('connStatusText');
-          statusEl.textContent = 'Menghubungkan...';
+          const typedUrl = IS_GAS_HOSTED ? '' : document.getElementById('apiUrlInput').value.trim();
+          const testUrl = typedUrl || settings.apiUrl || '';
+          const typedPin = document.getElementById('apiPinInput').value.trim();
+          // Saat terkunci wajib ketik PIN manual (tidak boleh auto-pakai PIN tersimpan)
+          const testPin = typedPin || (isLocked ? '' : sessionPin);
+
+          if (!testPin) {
+            setConnStatus('Masukkan PIN Akses terlebih dahulu.', 'err');
+            return;
+          }
+
+          const testBtn = document.getElementById('testConnBtn');
+          testBtn.disabled = true;
+          setConnStatus('Menghubungkan...', '');
+
           try {
-            const res = await apiRequest('ping');
-            if (!res.ok) {
-              statusEl.textContent = 'Gagal: ' + (res.error || 'Respons ditolak');
+            const res = await apiRequest('ping', {}, { apiUrl: testUrl, pin: testPin });
+            if (!res || !res.ok) {
+              setConnStatus('Gagal: ' + ((res && res.error) || 'Respons ditolak'), 'err');
               return;
             }
-            if (res.config) {
-              config = res.config;
-              state.selectedCycle = config.siklusAktif;
-              renderWallets();
-              renderCategories();
-              updateCycleSelect();
-            }
-            settings.liveMode = true;
-            document.getElementById('liveModeToggle').checked = true;
-            settings.pin = document.getElementById('rememberPinToggle').checked ? sessionPin : '';
-            saveSettings();
-            applyThemeAndPrivacy();
-            statusEl.textContent = `Berhasil terhubung • Budget ${formatRp(config.budgetBulanan, false)} • Siklus ${config.siklusAktif}`;
+            if (!IS_GAS_HOSTED && testUrl) settings.apiUrl = testUrl;
+            settings.rememberPin = document.getElementById('rememberPinToggle').checked;
+            unlockApp(testPin, res.config || null);
+            setConnStatus(`Berhasil terhubung • Budget ${formatRp(config.budgetBulanan, false)} • Siklus ${config.siklusAktif}`, 'ok');
             toast('Koneksi berhasil');
-            loadFlow(state.selectedCycle, true);
           } catch (err) {
-            statusEl.textContent = 'Error: ' + (err.message || err);
+            setConnStatus('Error: ' + (err.message || err), 'err');
+          } finally {
+            testBtn.disabled = false;
           }
         });
 
@@ -2344,7 +2910,11 @@
             toast('Aktifkan Mode Live untuk mengunci dengan PIN.');
             return;
           }
-          sessionPin = '';
+          // Pindahkan view aktif ke Catat agar saat dibuka kembali langsung siap pakai
+          state.activeTab = 'Catat';
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'Catat'));
+          document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+          document.getElementById('viewCatat').classList.add('active');
           openPinGate();
         });
 
@@ -2352,27 +2922,25 @@
           if (!confirm('Hapus pengaturan lokal dan data demo di perangkat ini? Data di Google Sheets tetap aman.')) return;
           safeRemove(STORAGE_KEY);
           safeRemove(DEMO_TX_KEY);
+          safeRemove(LOCK_KEY);
           settings = Object.assign({}, defaultSettings);
           if (IS_GAS_HOSTED) settings.liveMode = true;
           sessionPin = '';
+          setLockedState(false, false);
+          hidePinGateOverlay();
           document.getElementById('apiUrlInput').value = '';
           document.getElementById('apiPinInput').value = '';
           document.getElementById('liveModeToggle').checked = settings.liveMode;
-          document.getElementById('connStatusText').textContent = '';
+          setConnStatus('', '');
           applyThemeAndPrivacy();
           renderFlow(buildDemoSummary(state.selectedCycle));
           toast('Data lokal dibersihkan');
         });
 
         // PIN Gate Actions
-        document.getElementById('pinGateBtn').addEventListener('click', verifyPinGate);
-        document.getElementById('pinGateInput').addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') verifyPinGate();
-        });
-        document.getElementById('pinGateResetBtn').addEventListener('click', () => {
-          closePinGate();
-          switchTab('Setup');
-        });
+        document.getElementById('pinGateForm').addEventListener('submit', verifyPinGate);
+        document.getElementById('pinGateDemoBtn').addEventListener('click', enterDemoFromLock);
+        document.getElementById('pinGateSetupBtn').addEventListener('click', openSetupFromLock);
       }
 
       // ============================================================
@@ -2380,8 +2948,8 @@
       // ============================================================
       function init() {
         document.getElementById('liveModeToggle').checked = Boolean(settings.liveMode);
-        document.getElementById('apiUrlInput').value = settings.apiUrl || '';
-        document.getElementById('apiPinInput').value = settings.pin || '';
+        document.getElementById('apiUrlInput').value = isLocked ? '' : (settings.apiUrl || '');
+        document.getElementById('apiPinInput').value = isLocked ? '' : (settings.pin || '');
         document.getElementById('rememberPinToggle').checked = Boolean(settings.rememberPin);
         document.getElementById('dateInput').value = state.tanggal;
 
@@ -2399,11 +2967,15 @@
           }, 260);
         });
 
-        // Muat data awal
+        // Muat data awal dengan penghormatan penuh terhadap status kunci
         if (settings.liveMode && (IS_GAS_HOSTED || settings.apiUrl)) {
-          if (sessionPin) loadFlow(state.selectedCycle, true);
-          else openPinGate();
+          if (isLocked || !sessionPin) {
+            openPinGate();
+          } else {
+            loadFlow(state.selectedCycle, true);
+          }
         } else {
+          setLockedState(false, false);
           renderFlow(buildDemoSummary(state.selectedCycle));
         }
       }
