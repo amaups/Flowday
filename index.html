@@ -36,10 +36,11 @@
       --btn-bg: #111113;
       --btn-text: #FFFFFF;
       --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.1);
+      --danger-soft: rgba(220, 38, 38, 0.11);
       --warn-bg: #FFFBEB;
       --warn-line: #FDE68A;
       --warn-text: #92400E;
+      --warn-accent: #D97706;
       --ok-soft: rgba(17, 17, 19, 0.08);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       --radius-lg: 20px;
@@ -61,10 +62,11 @@
       --btn-bg: #F5F5F7;
       --btn-text: #111113;
       --danger: #F87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
-      --warn-bg: rgba(245, 158, 11, 0.12);
-      --warn-line: rgba(245, 158, 11, 0.28);
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-line: rgba(245, 158, 11, 0.30);
       --warn-text: #FCD34D;
+      --warn-accent: #F59E0B;
       --ok-soft: rgba(255, 255, 255, 0.09);
       --shadow: none;
     }
@@ -241,9 +243,9 @@
       transition: filter 0.2s ease, transform 0.2s ease;
     }
 
-    /* Saat terkunci di balik portal PIN, isi di belakang otomatis buram & tidak bisa diklik */
+    /* Saat terkunci di balik portal PIN, isi di belakang otomatis buram rapat & tidak bisa diklik */
     body.app-locked .app-shell {
-      filter: blur(16px);
+      filter: blur(22px);
       transform: scale(0.985);
       pointer-events: none;
       user-select: none;
@@ -312,7 +314,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(10px + var(--safe-top)) 16px 8px;
+      padding: calc(8px + var(--safe-top)) 16px 6px;
       flex-shrink: 0;
     }
 
@@ -387,7 +389,7 @@
       display: none;
       flex: 1;
       min-height: 0;
-      padding: 4px 16px 12px;
+      padding: 4px 16px 10px;
     }
 
     .view.active {
@@ -395,10 +397,10 @@
       flex-direction: column;
     }
 
-    /* View CATAT: Zero-Scroll, Compact One-Handed Layout */
+    /* View CATAT: Compact One-Handed Layout dengan Hero Sisa Budget */
     #viewCatat {
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -406,7 +408,7 @@
     .catat-card {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
       min-height: 0;
       justify-content: space-between;
@@ -415,7 +417,132 @@
     .catat-top {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       HERO SECTION KHUSUS SISA BUDGET (Anti Semena-mena)
+       ============================================================ */
+    .sisa-hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 12px 15px 11px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .sisa-hero-card.is-warn {
+      border-color: var(--warn-line);
+    }
+
+    .sisa-hero-card.is-danger {
+      border-color: var(--danger);
+      background: linear-gradient(180deg, var(--danger-soft) 0%, var(--surface) 62%);
+    }
+
+    .sisa-hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sisa-hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+    }
+
+    .sisa-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 2.5px 9px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .sisa-hero-card.is-warn .sisa-badge {
+      background: var(--warn-bg);
+      border-color: var(--warn-line);
+      color: var(--warn-text);
+    }
+
+    .sisa-hero-card.is-danger .sisa-badge {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    .sisa-hero-value {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 9.2vw, 42px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .sisa-hero-card.is-danger .sisa-hero-value {
+      color: var(--danger);
+    }
+
+    .sisa-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .sisa-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--text);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .sisa-hero-card.is-warn .sisa-bar-fill {
+      background: var(--warn-accent);
+    }
+
+    .sisa-hero-card.is-danger .sisa-bar-fill {
+      background: var(--danger);
+    }
+
+    .sisa-hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sisa-preview {
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sisa-preview.is-warn {
+      color: var(--warn-text);
+    }
+
+    .sisa-preview.is-minus {
+      color: var(--danger);
     }
 
     /* Segmented Toggle Keluar / Masuk (Monochrome) */
@@ -436,7 +563,7 @@
       font-family: var(--font-ui);
       font-size: 13px;
       font-weight: 700;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 9px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
@@ -452,11 +579,11 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 12px 14px 10px;
+      padding: 10px 14px 9px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .amount-head {
@@ -478,7 +605,7 @@
 
     .currency-prefix {
       font-family: var(--font-display);
-      font-size: 20px;
+      font-size: 19px;
       color: var(--muted);
       flex-shrink: 0;
     }
@@ -490,7 +617,7 @@
       background: transparent;
       color: var(--text);
       font-family: var(--font-display);
-      font-size: clamp(28px, 8.2vw, 38px);
+      font-size: clamp(26px, 7.6vw, 34px);
       line-height: 1.05;
       font-variant-numeric: tabular-nums;
       padding: 0;
@@ -515,7 +642,7 @@
       font-family: var(--font-ui);
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 4px;
+      padding: 5px 4px;
       border-radius: 9px;
       cursor: pointer;
       text-align: center;
@@ -536,7 +663,7 @@
 
     .text-input {
       width: 100%;
-      height: 44px;
+      height: 42px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line);
       background: var(--surface);
@@ -593,7 +720,7 @@
     }
 
     .date-trigger {
-      height: 44px;
+      height: 42px;
       padding: 0 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line);
@@ -625,32 +752,32 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    /* Wallet Grid (ONLY element with brand colors — large thumb-friendly buttons!) */
+    /* Wallet Grid (ONLY element with brand colors — thumb-friendly!) */
     .wallet-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
 
     .wallet-btn {
       position: relative;
-      min-height: 48px;
-      border-radius: 13px;
+      min-height: 43px;
+      border-radius: 12px;
       border: 1.5px solid var(--line);
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 4px;
+      padding: 5px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2.5px;
       cursor: pointer;
       transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
@@ -660,8 +787,8 @@
     }
 
     .wallet-dot {
-      width: 8px;
-      height: 8px;
+      width: 7.5px;
+      height: 7.5px;
       border-radius: 99px;
       flex-shrink: 0;
     }
@@ -681,21 +808,21 @@
     .wallet-row-top {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 7px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .wallet-row-bottom {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
 
     /* Category Grid (Strictly Monochrome Minimalist) */
     .cat-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
     .cat-chip {
@@ -703,9 +830,9 @@
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 99px;
       cursor: pointer;
       transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -721,14 +848,14 @@
     .submit-area {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       padding-top: 2px;
       flex-shrink: 0;
     }
 
     .submit-btn {
       width: 100%;
-      height: 50px;
+      height: 48px;
       border-radius: 14px;
       border: none;
       background: var(--btn-bg);
@@ -1241,18 +1368,18 @@
     }
 
     /* ============================================================
-       PIN LOCK GATE (Frosted Glass Portal + Tombol Jelas)
+       PIN LOCK GATE (Frosted Glass Portal Lebih Rapat & Solid)
        ============================================================ */
     #pinGate {
       position: fixed;
       inset: 0;
       z-index: 900;
       background:
-        radial-gradient(circle at 22% 18%, rgba(217, 179, 108, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 80% 82%, rgba(22, 163, 74, 0.11) 0%, transparent 46%),
-        rgba(244, 244, 242, 0.78);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+        radial-gradient(circle at 22% 18%, rgba(217, 179, 108, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 80% 82%, rgba(22, 163, 74, 0.10) 0%, transparent 46%),
+        rgba(244, 244, 242, 0.92);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -1262,9 +1389,9 @@
 
     html.dark #pinGate {
       background:
-        radial-gradient(circle at 22% 18%, rgba(217, 179, 108, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 80% 82%, rgba(22, 163, 74, 0.10) 0%, transparent 46%),
-        rgba(14, 14, 16, 0.84);
+        radial-gradient(circle at 22% 18%, rgba(217, 179, 108, 0.11) 0%, transparent 48%),
+        radial-gradient(circle at 80% 82%, rgba(22, 163, 74, 0.09) 0%, transparent 46%),
+        rgba(14, 14, 16, 0.94);
     }
 
     #pinGate.open {
@@ -1274,10 +1401,10 @@
     .pin-box {
       width: 100%;
       max-width: 348px;
-      background: rgba(255, 255, 255, 0.74);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.90);
       box-shadow:
         0 20px 44px rgba(17, 17, 19, 0.10),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -1290,7 +1417,7 @@
     }
 
     html.dark .pin-box {
-      background: rgba(24, 24, 27, 0.76);
+      background: rgba(24, 24, 27, 0.86);
       border-color: rgba(255, 255, 255, 0.14);
       box-shadow:
         0 24px 50px rgba(0, 0, 0, 0.55),
@@ -1314,7 +1441,7 @@
       height: 52px;
       border-radius: 14px;
       border: 1.5px solid var(--line);
-      background: rgba(236, 236, 232, 0.75);
+      background: rgba(236, 236, 232, 0.80);
       color: var(--text);
       font-family: var(--font-display);
       font-size: 24px;
@@ -1324,7 +1451,7 @@
     }
 
     html.dark .pin-input {
-      background: rgba(36, 36, 41, 0.78);
+      background: rgba(36, 36, 41, 0.84);
     }
 
     .pin-input:focus {
@@ -1392,11 +1519,13 @@
 
     /* Extra compact adjustments for short mobile viewports */
     @media (max-height: 700px) {
-      .topbar { padding-top: calc(6px + var(--safe-top)); padding-bottom: 4px; }
-      .amount-box { padding: 9px 12px 8px; gap: 6px; }
-      .wallet-btn { min-height: 44px; font-size: 12px; }
-      .cat-chip { padding: 6px 10px; font-size: 11.5px; }
-      .submit-btn { height: 46px; }
+      .topbar { padding-top: calc(5px + var(--safe-top)); padding-bottom: 4px; }
+      .sisa-hero-card { padding: 10px 13px 9px; gap: 5px; }
+      .sisa-hero-value { font-size: clamp(28px, 8.5vw, 34px); }
+      .amount-box { padding: 8px 12px 7px; gap: 5px; }
+      .wallet-btn { min-height: 40px; font-size: 11.5px; }
+      .cat-chip { padding: 5px 9px; font-size: 11px; }
+      .submit-btn { height: 44px; }
     }
   </style>
 </head>
@@ -1473,10 +1602,26 @@
     <!-- View Stack -->
     <main class="view-stack">
 
-      <!-- TAB 1: CATAT (Zero-Scroll) -->
+      <!-- TAB 1: CATAT (Compact One-Handed + Hero Sisa Budget) -->
       <section id="viewCatat" class="view active">
         <form id="txForm" class="catat-card" autocomplete="off">
           <div class="catat-top">
+
+            <!-- HERO SECTION KHUSUS: Sisa Budget Besar & Jatah Harian Aman -->
+            <div id="sisaHeroCard" class="sisa-hero-card" aria-live="polite">
+              <div class="sisa-hero-head">
+                <span id="sisaHeroLabel" class="sisa-hero-label">Sisa Budget • 2027-01</span>
+                <span id="sisaBadge" class="sisa-badge">Aman</span>
+              </div>
+              <div id="sisaHeroValue" class="sisa-hero-value">Rp ••••••</div>
+              <div class="sisa-bar-track">
+                <div id="sisaBarFill" class="sisa-bar-fill" style="width: 100%;"></div>
+              </div>
+              <div class="sisa-hero-meta">
+                <span id="sisaDailySafe" class="tabular">Memuat budget...</span>
+                <span id="sisaAfterPreview" class="sisa-preview tabular"></span>
+              </div>
+            </div>
 
             <!-- Keluar / Masuk Toggle (Monochrome) -->
             <div class="seg-toggle" role="tablist">
@@ -1487,8 +1632,8 @@
             <!-- Amount Input (Native Keypad) -->
             <div class="amount-box">
               <div class="amount-head">
-                <span id="cycleLabel">Siklus 2027-01</span>
-                <span id="miniRemaining" class="tabular">Sisa Rp ••••••</span>
+                <span id="amountHeadLabel">Nominal Keluar</span>
+                <span id="cycleLabel" class="tabular">Siklus 2027-01</span>
               </div>
               <div class="amount-input-row">
                 <span class="currency-prefix">Rp</span>
@@ -1703,8 +1848,8 @@
 
           <div class="switch-row">
             <div>
-              <div class="sw-title">Ingat PIN di perangkat</div>
-              <div class="sw-desc">Matikan jika ingin wajib ketik PIN tiap buka app</div>
+              <div class="sw-title">Simpan PIN di form Setup</div>
+              <div class="sw-desc">Portal PIN tetap wajib diisi saat app dibuka ulang / terkunci</div>
             </div>
             <label class="switch">
               <input id="rememberPinToggle" type="checkbox" checked>
@@ -1723,6 +1868,21 @@
         <!-- Tampilan & Privasi -->
         <div class="card">
           <div class="card-title">Privasi &amp; Data</div>
+
+          <div class="switch-row">
+            <div>
+              <div class="sw-title">Auto-Lock saat keluar app</div>
+              <div class="sw-desc">Selalu kunci saat app ditutup total; atur jeda pindah app</div>
+            </div>
+            <select id="autoLockSelect" class="select-input" aria-label="Jeda auto-lock">
+              <option value="0">Langsung</option>
+              <option value="30">30 dtk</option>
+              <option value="60">1 mnt</option>
+              <option value="120" selected>2 mnt</option>
+              <option value="300">5 mnt</option>
+              <option value="600">10 mnt</option>
+            </select>
+          </div>
 
           <div class="switch-row">
             <div>
@@ -1756,10 +1916,10 @@
         <div class="card">
           <div class="card-title">Pasang Ikon Glass &amp; Home Screen iPhone</div>
           <div class="form-hint">
-            1. Upload gambar ikon glass ke repo GitHub sejajar <code>index.html</code> dengan nama <b><code>icon.png</code></b>.<br>
-            2. Buka link GitHub Pages di <b>Safari</b>.<br>
-            3. Tekan ikon <b>Share</b> &rarr; <b>Add to Home Screen</b> &rarr; <b>Add</b>.<br>
-            4. Setelah itu tempel URL <code>/exec</code> dan PIN di atas satu kali saja.<br>
+1. Upload gambar ikon glass ke repo GitHub sejajar <code>index.html</code> dengan nama <b><code>icon.png</code></b>.<br>
+2. Buka link GitHub Pages di <b>Safari</b>.<br>
+3. Tekan ikon <b>Share</b> &rarr; <b>Add to Home Screen</b> &rarr; <b>Add</b>.<br>
+4. Setelah itu tempel URL <code>/exec</code> dan PIN di atas satu kali saja.<br>
             <span style="opacity:0.8;">Catatan: jika sebelumnya sudah terpasang di Home Screen, hapus shortcut lama lalu tambah ulang agar ikon baru terbaca iOS.</span>
           </div>
         </div>
@@ -1821,11 +1981,14 @@
       'use strict';
 
       // ============================================================
-      // 1. DEFAULT KONFIGURASI (selaras tab Config Google Sheets)
+      // 1. DEFAULT KONFIGURASI & STORAGE KEYS
       // ============================================================
       const STORAGE_KEY = 'flowday_v1_settings';
       const DEMO_TX_KEY = 'flowday_v1_demo_tx';
       const LOCK_KEY = 'flowday_v1_locked';
+      const LAST_ACTIVE_KEY = 'flowday_v1_last_active';
+      const LAST_HIDDEN_KEY = 'flowday_v1_last_hidden';
+      const SESSION_OK_KEY = 'flowday_v1_session_ok';
 
       const DEFAULT_CONFIG = {
         namaApp: 'FlowDay',
@@ -1856,7 +2019,7 @@
         ]
       };
 
-      // Safe localStorage wrapper (aman di sandbox Apps Script iframe / Private Browsing)
+      // Safe localStorage & sessionStorage wrappers (aman di Apps Script iframe / Private Browsing)
       const memStore = {};
       function safeGet(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
@@ -1868,6 +2031,17 @@
         try { window.localStorage.removeItem(key); } catch (e) { delete memStore[key]; }
       }
 
+      const memSession = {};
+      function safeSessionGet(key) {
+        try { return window.sessionStorage.getItem(key); } catch (e) { return memSession[key] || null; }
+      }
+      function safeSessionSet(key, val) {
+        try { window.sessionStorage.setItem(key, val); } catch (e) { memSession[key] = val; }
+      }
+      function safeSessionRemove(key) {
+        try { window.sessionStorage.removeItem(key); } catch (e) { delete memSession[key]; }
+      }
+
       // Deteksi apakah dibuka langsung dari dalam Google Apps Script HtmlService
       const IS_GAS_HOSTED = Boolean(
         typeof window.google !== 'undefined' &&
@@ -1876,7 +2050,7 @@
       );
 
       // ============================================================
-      // 2. STATE APLIKASI
+      // 2. STATE APLIKASI & AUTO-LOCK ENGINE
       // ============================================================
       const todayISO = () => {
         const d = new Date();
@@ -1898,20 +2072,61 @@
         return `${y}-${String(m).padStart(2, '0')}`;
       }
 
+      function computeDaysLeftInCycle(cycleStr, cutoffDay) {
+        const cut = Number(cutoffDay) || 28;
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const parts = String(cycleStr || '').split('-').map(Number);
+        let end;
+        if (parts.length === 2 && parts[0] && parts[1]) {
+          // Siklus YYYY-MM berakhir tepat sebelum tanggal cutoff di bulan MM tahun YYYY
+          end = new Date(parts[0], parts[1] - 1, cut);
+        } else {
+          end = new Date(now.getFullYear(), now.getMonth(), cut);
+          if (today >= end) {
+            end = new Date(now.getFullYear(), now.getMonth() + 1, cut);
+          }
+        }
+        const diff = Math.round((end - today) / (1000 * 60 * 60 * 24));
+        return diff;
+      }
+
       const defaultSettings = {
         liveMode: IS_GAS_HOSTED,
         apiUrl: '',
         pin: '',
         rememberPin: true,
         privacy: false,
-        dark: false
+        dark: false,
+        autoLockSec: 120
       };
 
       let settings = Object.assign({}, defaultSettings, loadJson(STORAGE_KEY, {}));
       if (IS_GAS_HOSTED) settings.liveMode = true;
+      const parsedLockSec = Number(settings.autoLockSec);
+      settings.autoLockSec = Number.isFinite(parsedLockSec) && parsedLockSec >= 0 ? parsedLockSec : 120;
 
-      // Status kunci persisten: refresh halaman tidak akan membypass Kunci App
-      let isLocked = Boolean(settings.liveMode && safeGet(LOCK_KEY) === '1');
+      // Evaluasi apakah portal PIN harus aktif (cold start / terkunci / lewat jeda waktu)
+      function isAutoLockDue(isBoot = false) {
+        if (!settings.liveMode) return false;
+        if (safeGet(LOCK_KEY) === '1') return true;
+        // Cold start (app sempat ditutup total dari Home Screen / RAM HP) -> selalu wajib PIN!
+        if (safeSessionGet(SESSION_OK_KEY) !== '1') return true;
+        const limitMs = Math.max(0, Number(settings.autoLockSec) || 0) * 1000;
+        const hiddenAt = Number(safeGet(LAST_HIDDEN_KEY) || 0);
+        if (limitMs === 0) {
+          return Boolean(isBoot || hiddenAt > 0);
+        }
+        const refTs = hiddenAt || Number(safeGet(LAST_ACTIVE_KEY) || 0);
+        if (!refTs) return true;
+        return (Date.now() - refTs) >= limitMs;
+      }
+
+      let isLocked = Boolean(
+        settings.liveMode &&
+        (IS_GAS_HOSTED || settings.apiUrl) &&
+        isAutoLockDue(true)
+      );
       let sessionPin = (!isLocked && settings.rememberPin) ? (settings.pin || '') : '';
       let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       config.siklusAktif = computeCycle(todayISO(), config.cutoffDay);
@@ -1926,7 +2141,9 @@
         catatan: '',
         selectedCycle: config.siklusAktif,
         isSubmitting: false,
-        flowData: null
+        flowData: null,
+        activeCycleSummary: null,
+        activeCycleName: config.siklusAktif
       };
 
       function loadJson(key, fallback) {
@@ -1942,10 +2159,52 @@
         safeSet(STORAGE_KEY, JSON.stringify(copy));
       }
 
+      function formatAutoLockLabel(sec) {
+        const n = Number(sec) || 0;
+        if (n === 0) return 'Langsung';
+        if (n < 60) return `${n} detik`;
+        return `${Math.round(n / 60)} menit`;
+      }
+
+      function touchActivity(force = false) {
+        if (!settings.liveMode || isLocked) return;
+        const now = Date.now();
+        if (!force && (now - lastTouchSave) < 5000) return;
+        lastTouchSave = now;
+        safeSet(LAST_ACTIVE_KEY, String(now));
+      }
+
+      let lastTouchSave = 0;
+
+      function checkAutoLock() {
+        if (!settings.liveMode) return;
+        if (!IS_GAS_HOSTED && !settings.apiUrl) return;
+        if (isLocked) return; // Sudah di layar kunci atau Setup bypass untuk input URL/PIN
+        if (isAutoLockDue(false)) {
+          openPinGate();
+        } else {
+          // Kembali sebelum batas waktu: hapus cap background & segarkan waktu aktif
+          safeRemove(LAST_HIDDEN_KEY);
+          touchActivity(true);
+        }
+      }
+
+      function handleAppHidden() {
+        if (!settings.liveMode || isLocked) return;
+        if (!IS_GAS_HOSTED && !settings.apiUrl) return;
+        const now = String(Date.now());
+        safeSet(LAST_HIDDEN_KEY, now);
+        safeSet(LAST_ACTIVE_KEY, now);
+        if (Number(settings.autoLockSec) === 0) {
+          openPinGate();
+        }
+      }
+
       function setLockedState(locked, setupBypass = false) {
         isLocked = Boolean(locked);
         if (isLocked) {
           safeSet(LOCK_KEY, '1');
+          safeSessionRemove(SESSION_OK_KEY);
           document.body.classList.add('app-locked');
           document.body.classList.toggle('setup-bypass', Boolean(setupBypass));
         } else {
@@ -2165,6 +2424,7 @@
         if (meta) meta.setAttribute('content', settings.dark ? '#0E0E10' : '#F4F4F2');
         document.getElementById('darkSwitch').checked = Boolean(settings.dark);
         document.getElementById('privacySwitch').checked = Boolean(settings.privacy);
+        document.getElementById('autoLockSelect').value = String(settings.autoLockSec);
 
         const eye = document.getElementById('eyeIcon');
         if (settings.privacy) {
@@ -2180,7 +2440,7 @@
         document.getElementById('runtimeModeLabel').textContent = IS_GAS_HOSTED ? 'Apps Script' : 'GitHub / Web';
         document.getElementById('urlFieldWrap').style.display = IS_GAS_HOSTED ? 'none' : 'flex';
 
-        updateMiniRemaining();
+        updateSisaHero();
         if (state.flowData) renderFlow(state.flowData);
       }
 
@@ -2257,23 +2517,108 @@
         document.getElementById('cycleLabel').textContent = `Siklus ${cyc}`;
         document.getElementById('metaBtnText').textContent = formatDateShort(state.tanggal);
         document.getElementById('notePreview').textContent = state.catatan ? `Catatan: ${state.catatan}` : 'Tanpa catatan';
+        updateSisaHero();
       }
 
-      function updateMiniRemaining() {
-        const el = document.getElementById('miniRemaining');
+      function updateSisaHero() {
+        const card = document.getElementById('sisaHeroCard');
+        const elLabel = document.getElementById('sisaHeroLabel');
+        const elBadge = document.getElementById('sisaBadge');
+        const elValue = document.getElementById('sisaHeroValue');
+        const elFill = document.getElementById('sisaBarFill');
+        const elDaily = document.getElementById('sisaDailySafe');
+        const elPreview = document.getElementById('sisaAfterPreview');
+        if (!card || !elValue) return;
+
+        // Pilih ringkasan siklus yang sesuai tanggal input / siklus aktif saat ini
+        const targetCycle = computeCycle(state.tanggal, config.cutoffDay);
+        let displayCycle = state.activeCycleName || config.siklusAktif || targetCycle;
+        let summaryObj = state.activeCycleSummary;
+
+        if (!settings.liveMode) {
+          summaryObj = buildDemoSummary(targetCycle).summary;
+          displayCycle = targetCycle;
+        } else if (state.flowData && state.flowData.bulanSiklus === targetCycle) {
+          summaryObj = state.flowData.summary;
+          displayCycle = targetCycle;
+        }
+
+        elLabel.textContent = `Sisa Budget • ${displayCycle}`;
+
+        // Jika terkunci, sembunyikan seluruh angka & status budget
         if (isLocked) {
-          el.textContent = 'Sisa Rp ••••••';
+          card.classList.remove('is-warn', 'is-danger');
+          elBadge.textContent = 'Terkunci';
+          elValue.textContent = 'Rp ••••••';
+          elFill.style.width = '0%';
+          elDaily.textContent = 'Buka PIN untuk melihat sisa';
+          elPreview.textContent = '';
+          elPreview.className = 'sisa-preview tabular';
           return;
         }
-        const sisa = state.flowData && state.flowData.summary
-          ? state.flowData.summary.sisaBudget
-          : config.budgetBulanan;
-        el.textContent = `Sisa ${formatRp(sisa, true)}`;
+
+        const targetBudget = summaryObj ? Number(summaryObj.targetBudget) : Number(config.budgetBulanan) || 0;
+        const sisaBudget = summaryObj ? Number(summaryObj.sisaBudget) : targetBudget;
+        const pctLeft = targetBudget > 0 ? (sisaBudget / targetBudget) * 100 : 0;
+        const clampedPct = Math.max(0, Math.min(100, pctLeft));
+        const rawDaysLeft = computeDaysLeftInCycle(displayCycle, config.cutoffDay);
+        const daysLeft = Math.max(1, rawDaysLeft);
+        const dailySafe = sisaBudget > 0 ? sisaBudget / daysLeft : 0;
+
+        // Reset & tentukan level peringatan (Aman >= 50%, Waspada 20–49%, Rem Dulu < 20% / Over <= 0)
+        card.classList.remove('is-warn', 'is-danger');
+        if (sisaBudget <= 0 || pctLeft < 20) {
+          card.classList.add('is-danger');
+          elBadge.textContent = sisaBudget < 0 ? 'Over Budget' : 'Rem Dulu';
+        } else if (pctLeft < 50) {
+          card.classList.add('is-warn');
+          elBadge.textContent = 'Waspada';
+        } else {
+          elBadge.textContent = 'Aman';
+        }
+
+        elFill.style.width = `${clampedPct}%`;
+
+        if (settings.privacy) {
+          elValue.textContent = 'Rp ••••••';
+          elDaily.textContent = rawDaysLeft > 0 ? `${daysLeft} hari lagi` : 'Siklus selesai';
+          elPreview.textContent = '';
+          elPreview.className = 'sisa-preview tabular';
+          return;
+        }
+
+        elValue.textContent = formatRp(sisaBudget, false);
+        if (rawDaysLeft > 0) {
+          elDaily.textContent = sisaBudget > 0
+            ? `Aman ${formatRp(dailySafe, false)}/hr • ${daysLeft} hr lagi`
+            : `Lewat batas • ${daysLeft} hr lagi`;
+        } else {
+          elDaily.textContent = `Siklus ${displayCycle} selesai`;
+        }
+
+        // Live preview dampak pengeluaran sebelum tombol Simpan ditekan
+        const inputAmt = Number(String(state.amountRaw || '').replace(/[^\d]/g, '')) || 0;
+        if (state.tipe === 'Keluar' && inputAmt > 0 && targetCycle === displayCycle) {
+          const setelah = sisaBudget - inputAmt;
+          const pctAfter = targetBudget > 0 ? (setelah / targetBudget) * 100 : 0;
+          elPreview.textContent = `Nanti → ${formatRp(setelah, false)}`;
+          elPreview.className = 'sisa-preview tabular';
+          if (setelah < 0 || pctAfter < 20) elPreview.classList.add('is-minus');
+          else if (pctAfter < 50) elPreview.classList.add('is-warn');
+        } else {
+          elPreview.textContent = '';
+          elPreview.className = 'sisa-preview tabular';
+        }
       }
 
       function renderFlow(data) {
         if (!data || !data.summary) return;
         state.flowData = data;
+        const currentLiveCycle = config.siklusAktif || computeCycle(todayISO(), config.cutoffDay);
+        if (data.bulanSiklus === currentLiveCycle || !state.activeCycleSummary) {
+          state.activeCycleSummary = data.summary;
+          state.activeCycleName = data.bulanSiklus;
+        }
         const s = data.summary;
 
         document.getElementById('sumKeluar').textContent = formatRp(s.totalKeluar);
@@ -2373,7 +2718,7 @@
           });
         }
 
-        updateMiniRemaining();
+        updateSisaHero();
       }
 
       // ============================================================
@@ -2478,9 +2823,10 @@
               else toast(res.error || 'Gagal menyimpan.');
               return;
             }
+            const txCycle = computeCycle(payload.tanggal, config.cutoffDay);
             resetFormFields();
             toast('Tersimpan ke Sheets');
-            loadFlow(state.selectedCycle, true);
+            loadFlow(txCycle, true);
           }
         } catch (err) {
           toast(err.message || 'Gagal menyimpan transaksi.');
@@ -2562,6 +2908,9 @@
       function clearLiveMemory() {
         sessionPin = '';
         state.flowData = null;
+        state.activeCycleSummary = null;
+        document.getElementById('apiUrlInput').value = '';
+        document.getElementById('apiPinInput').value = '';
         document.getElementById('txList').innerHTML = '';
         document.getElementById('catBreakdown').innerHTML = '';
         document.getElementById('walletBreakdown').innerHTML = '';
@@ -2572,14 +2921,13 @@
         document.getElementById('sumCount').textContent = '-';
         document.getElementById('sumPct').textContent = '- %';
         document.getElementById('budgetProgress').style.width = '0%';
-        updateMiniRemaining();
+        updateSisaHero();
       }
 
       // ============================================================
       // 8. NAVIGASI, PIN GATE & EVENT LISTENERS
       // ============================================================
       function switchTab(tab, opts = {}) {
-        // Jika app masih terkunci (Mode Live), tab Catat & Flow selalu dijaga portal PIN
         if (settings.liveMode && isLocked && tab !== 'Setup' && !opts.allowLocked) {
           openPinGate();
           return;
@@ -2600,9 +2948,8 @@
 
       function openPinGate(errText = '') {
         document.getElementById('metaModal').classList.remove('open');
-        sessionPin = '';
-        clearLiveMemory();
         setLockedState(true, false);
+        clearLiveMemory();
         document.getElementById('pinGateError').textContent = errText || '';
         document.getElementById('pinGateInput').value = '';
         document.getElementById('pinGate').classList.add('open');
@@ -2621,7 +2968,6 @@
         sessionPin = pinVal;
         if (settings.rememberPin) {
           settings.pin = pinVal;
-          document.getElementById('apiPinInput').value = pinVal;
         } else {
           settings.pin = '';
         }
@@ -2629,15 +2975,23 @@
         document.getElementById('liveModeToggle').checked = true;
         saveSettings();
 
+        // Tandai sesi aktif agar tidak mengunci ulang selama dipakai & reset cap background
+        safeSessionSet(SESSION_OK_KEY, '1');
+        safeRemove(LAST_HIDDEN_KEY);
+        safeSet(LAST_ACTIVE_KEY, String(Date.now()));
+
         if (serverConfig) {
           config = serverConfig;
           state.selectedCycle = config.siklusAktif || computeCycle(todayISO(), config.cutoffDay);
+          state.activeCycleName = state.selectedCycle;
           renderWallets();
           renderCategories();
           updateCycleSelect();
         }
 
         setLockedState(false, false);
+        document.getElementById('apiUrlInput').value = settings.apiUrl || '';
+        document.getElementById('apiPinInput').value = settings.rememberPin ? (settings.pin || '') : '';
         hidePinGateOverlay();
         applyThemeAndPrivacy();
         switchTab('Catat');
@@ -2694,8 +3048,9 @@
         sessionPin = '';
         settings.liveMode = false;
         saveSettings();
+        safeRemove(LAST_HIDDEN_KEY);
+        safeSessionRemove(SESSION_OK_KEY);
         document.getElementById('liveModeToggle').checked = false;
-        // Jangan tampilkan PIN tersimpan saat masuk Mode Demo dari layar kunci
         document.getElementById('apiPinInput').value = '';
         setLockedState(false, false);
         hidePinGateOverlay();
@@ -2709,7 +3064,6 @@
       function openSetupFromLock() {
         hidePinGateOverlay();
         setLockedState(true, true);
-        // Jangan ekspos URL/PIN tersimpan di input saat belum membuka kunci
         document.getElementById('apiUrlInput').value = '';
         document.getElementById('apiPinInput').value = '';
         document.getElementById('liveModeToggle').checked = Boolean(settings.liveMode);
@@ -2719,6 +3073,27 @@
       }
 
       function bindEvents() {
+        // Auto-Lock lifecycle listeners (iOS Safari / Home Screen PWA / tab switch)
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) handleAppHidden();
+          else checkAutoLock();
+        });
+        window.addEventListener('pagehide', handleAppHidden);
+        window.addEventListener('pageshow', () => checkAutoLock());
+        window.addEventListener('focus', () => checkAutoLock());
+
+        // Perbarui timestamp aktif selama app digunakan (throttled tiap 5 detik)
+        ['touchstart', 'click', 'keydown', 'input'].forEach(evt => {
+          document.addEventListener(evt, () => touchActivity(false), { passive: true });
+        });
+
+        // Cek berkala jika layar dibiarkan menyala diam lama (hanya jika autoLockSec > 0)
+        setInterval(() => {
+          if (!document.hidden && Number(settings.autoLockSec) > 0) {
+            checkAutoLock();
+          }
+        }, 15000);
+
         // Bottom Nav
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -2730,16 +3105,19 @@
             document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             state.tipe = btn.dataset.tipe;
+            document.getElementById('amountHeadLabel').textContent = state.tipe === 'Masuk' ? 'Nominal Masuk' : 'Nominal Keluar';
             renderCategories();
+            updateSisaHero();
           });
         });
 
-        // Amount Input (Native Mobile Numeric Keypad with ID thousand dot formatting)
+        // Amount Input (Native Mobile Numeric Keypad with ID thousand dot formatting + live preview)
         const amtInput = document.getElementById('amountInput');
         amtInput.addEventListener('input', () => {
           const raw = amtInput.value.replace(/[^\d]/g, '');
           state.amountRaw = raw;
           amtInput.value = formatDots(raw);
+          updateSisaHero();
         });
 
         // Quick Amount Chips
@@ -2747,6 +3125,7 @@
           chip.addEventListener('click', () => {
             state.amountRaw = chip.dataset.quick;
             amtInput.value = formatDots(state.amountRaw);
+            updateSisaHero();
           });
         });
 
@@ -2755,6 +3134,15 @@
         document.getElementById('resetFormBtn').addEventListener('click', () => {
           resetFormFields();
           toast('Form direset');
+        });
+
+        // Auto-Lock Timeout Select
+        document.getElementById('autoLockSelect').addEventListener('change', (e) => {
+          const next = Number(e.target.value);
+          settings.autoLockSec = Number.isFinite(next) && next >= 0 ? next : 120;
+          saveSettings();
+          touchActivity(true);
+          toast(`Auto-lock: ${formatAutoLockLabel(settings.autoLockSec)}`);
         });
 
         // Privacy & Theme Toggles
@@ -2833,12 +3221,15 @@
           const urlTyped = IS_GAS_HOSTED ? '' : document.getElementById('apiUrlInput').value.trim();
           const pinTyped = document.getElementById('apiPinInput').value.trim();
           settings.rememberPin = document.getElementById('rememberPinToggle').checked;
+          const lockVal = Number(document.getElementById('autoLockSelect').value);
+          settings.autoLockSec = Number.isFinite(lockVal) && lockVal >= 0 ? lockVal : 120;
 
-          // Jika user mematikan Mode Live -> langsung keluar ke Demo dengan aman
           if (!wantLive) {
             if (urlTyped) settings.apiUrl = urlTyped;
             settings.liveMode = false;
             sessionPin = '';
+            safeRemove(LAST_HIDDEN_KEY);
+            safeSessionRemove(SESSION_OK_KEY);
             if (isLocked) {
               document.getElementById('apiPinInput').value = '';
               setLockedState(false, false);
@@ -2851,7 +3242,6 @@
             return;
           }
 
-          // Jika sedang terkunci, jangan timpa URL tersimpan kalau kolom URL dibiarkan kosong
           if (isLocked) {
             if (urlTyped) settings.apiUrl = urlTyped;
             settings.liveMode = true;
@@ -2866,6 +3256,11 @@
           sessionPin = pinTyped;
           settings.pin = settings.rememberPin ? pinTyped : '';
           saveSettings();
+          if (pinTyped) {
+            safeSessionSet(SESSION_OK_KEY, '1');
+            safeRemove(LAST_HIDDEN_KEY);
+            touchActivity(true);
+          }
           applyThemeAndPrivacy();
           toast('Pengaturan disimpan');
           loadFlow(state.selectedCycle, false);
@@ -2875,7 +3270,6 @@
           const typedUrl = IS_GAS_HOSTED ? '' : document.getElementById('apiUrlInput').value.trim();
           const testUrl = typedUrl || settings.apiUrl || '';
           const typedPin = document.getElementById('apiPinInput').value.trim();
-          // Saat terkunci wajib ketik PIN manual (tidak boleh auto-pakai PIN tersimpan)
           const testPin = typedPin || (isLocked ? '' : sessionPin);
 
           if (!testPin) {
@@ -2910,7 +3304,6 @@
             toast('Aktifkan Mode Live untuk mengunci dengan PIN.');
             return;
           }
-          // Pindahkan view aktif ke Catat agar saat dibuka kembali langsung siap pakai
           state.activeTab = 'Catat';
           document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'Catat'));
           document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -2923,6 +3316,9 @@
           safeRemove(STORAGE_KEY);
           safeRemove(DEMO_TX_KEY);
           safeRemove(LOCK_KEY);
+          safeRemove(LAST_ACTIVE_KEY);
+          safeRemove(LAST_HIDDEN_KEY);
+          safeSessionRemove(SESSION_OK_KEY);
           settings = Object.assign({}, defaultSettings);
           if (IS_GAS_HOSTED) settings.liveMode = true;
           sessionPin = '';
@@ -2931,6 +3327,7 @@
           document.getElementById('apiUrlInput').value = '';
           document.getElementById('apiPinInput').value = '';
           document.getElementById('liveModeToggle').checked = settings.liveMode;
+          document.getElementById('autoLockSelect').value = String(settings.autoLockSec);
           setConnStatus('', '');
           applyThemeAndPrivacy();
           renderFlow(buildDemoSummary(state.selectedCycle));
@@ -2951,6 +3348,7 @@
         document.getElementById('apiUrlInput').value = isLocked ? '' : (settings.apiUrl || '');
         document.getElementById('apiPinInput').value = isLocked ? '' : (settings.pin || '');
         document.getElementById('rememberPinToggle').checked = Boolean(settings.rememberPin);
+        document.getElementById('autoLockSelect').value = String(settings.autoLockSec);
         document.getElementById('dateInput').value = state.tanggal;
 
         renderWallets();
@@ -2967,11 +3365,12 @@
           }, 260);
         });
 
-        // Muat data awal dengan penghormatan penuh terhadap status kunci
+        // Muat data awal dengan penghormatan penuh terhadap status kunci & auto-lock
         if (settings.liveMode && (IS_GAS_HOSTED || settings.apiUrl)) {
           if (isLocked || !sessionPin) {
             openPinGate();
           } else {
+            touchActivity(true);
             loadFlow(state.selectedCycle, true);
           }
         } else {
